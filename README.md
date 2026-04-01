@@ -237,7 +237,7 @@ Datos extraidos:
 
 ## Licencia
 
-[GPL-3.0](LICENSE)
+[GPL-3.0]
 
 Este programa es software libre: puedes redistribuirlo y/o modificarlo bajo los terminos de la Licencia Publica General de GNU version 3, publicada por la Free Software Foundation.
 
