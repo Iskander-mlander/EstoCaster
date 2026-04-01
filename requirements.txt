@@ -1,0 +1,8 @@
+PyQt6>=6.6.0
+Pillow>=10.0.0
+numpy>=1.24.0
+scipy>=1.11.0
+mutagen>=1.45.0
+pydub>=0.25.1
+bitarray>=2.8.0
+soundfile>=0.12.1
