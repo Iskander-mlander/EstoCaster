@@ -2,7 +2,6 @@
   <img src="https://img.shields.io/badge/Python-3.10+-blue.svg" alt="Python">
   <img src="https://img.shields.io/badge/PyQt6-GUI-green.svg" alt="PyQt6">
   <img src="https://img.shields.io/badge/Platform-Linux-lightgrey.svg" alt="Linux">
-  <img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License">
   <img src="https://img.shields.io/badge/License-GPL--3.0-green.svg" alt="License">
 </p>
 <h1 align="center">EstoCaster</h1>
