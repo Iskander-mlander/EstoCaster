@@ -4,16 +4,25 @@
   <img src="https://img.shields.io/badge/Platform-Linux-lightgrey.svg" alt="Linux">
   <img src="https://img.shields.io/badge/License-GPL--3.0-green.svg" alt="License">
 </p>
+
 <h1 align="center">EstoCaster</h1>
 <p align="center"><b>Analizador Forense de Esteganografia</b></p>
 <p align="center">Deteccion y extraccion de datos ocultos en imagenes, audio y texto</p>
+
 ---
+
 ## Que es EstoCaster?
+
 EstoCaster es una herramienta forense de esteganografia que analiza archivos para detectar y extraer informacion oculta. Diseñada para analistas de seguridad, equipos CSIRT, investigadores forenses y participantes de CTFs.
+
 Combina 15+ detectores propios con 7 herramientas externas del sistema en un unico flujo de trabajo automatizado con interfaz grafica.
+
 ---
+
 ## Capacidades
+
 ### Tecnicas de deteccion
+
 | Tecnica | Descripcion | Formatos |
 |---------|-------------|----------|
 | **LSB** | Analisis de bits menos significativos en planos de color | PNG, BMP, TIFF |
@@ -28,7 +37,9 @@ Combina 15+ detectores propios con 7 herramientas externas del sistema en un uni
 | **Cero ancho** | Caracteres Unicode invisibles | Texto |
 | **Homoglifos** | Caracteres visualmente identicos pero distintos | Texto |
 | **Patrones** | URLs, emails, IPs, flags CTF, hex, base64 | Texto |
+
 ### Herramientas externas integradas
+
 | Herramienta | Uso | Formatos soportados |
 |-------------|-----|---------------------|
 | **zsteg** | Analisis exhaustivo de LSB/bit-planes | PNG, BMP |
@@ -38,7 +49,9 @@ Combina 15+ detectores propios con 7 herramientas externas del sistema en un uni
 | **binwalk** | Firma de archivos embebidos | Todos |
 | **foremost** | File carving forense | Todos |
 | **strings** | Extraccion de cadenas sospechosas | Todos |
+
 ### Flujo de trabajo forense (10 fases)
+
 ```
 Fase 0: Preparacion        -> Cadena de custodia, hashes, integridad
 Fase 1: Identificacion     -> file, exiftool, cabecera hex
@@ -51,59 +64,84 @@ Fase 7: Datos extraidos    -> Analisis del contenido recuperado
 Fase 8: Informe            -> Reporte Markdown (simple + tecnico)
 Fase 9: Preservacion       -> SHA-256 de cada archivo generado
 ```
+
 ### Interfaz grafica
+
 - 7 pestañas: Archivos, Resultados, Herramientas, Datos Extraidos, Informe, Metadatos, JSON Crudo
 - Ejecucion individual de cada herramienta por archivo
 - Informes en 3 niveles: Simple (no tecnicos), Tecnico, Forense completo
 - Idioma: Espanol (por defecto) / English
 - Tema oscuro profesional
+
 ---
+
 ## Instalacion
+
 ### Requisitos previos
+
 ```bash
 # Python 3.10+
 sudo apt install python3 python3-pip python3-venv
+
 # Herramientas externas (opcionales pero recomendadas)
 sudo apt install steghide outguess libimage-exiftool-perl binwalk foremost
 sudo gem install zsteg
 ```
+
 ### Instalar EstoCaster
+
 ```bash
 git clone https://github.com/TU_USUARIO/EstoCaster.git
 cd EstoCaster
+
 # Crear entorno virtual
 python3 -m venv venv
 ./venv/bin/pip install --upgrade pip
+
 # Instalar dependencias
 ./venv/bin/pip install PyQt6 Pillow numpy scipy mutagen pydub bitarray soundfile
+
 # Ejecutar
 ./run.sh
 # o directamente:
 ./venv/bin/python3 main.py
 ```
+
 ---
+
 ## Uso
+
 ### Analisis rapido
+
 1. Abrir EstoCaster
 2. Pulsar **Archivo** o **Carpeta**
 3. Pulsar **Analizar**
 4. Revisar pestañas: Resultados, Datos Extraidos, Informe
+
 ### Herramientas individuales
+
 1. Seleccionar un archivo en la lista
 2. Ir a la pestaña **Herramientas**
 3. Pulsar el boton de la herramienta deseada (azul = compatible, rojo = incompatible)
 4. Ver resultados en la zona de texto inferior
+
 ### Generacion de informes
+
 1. Seleccionar un archivo analizado
 2. Ir a la pestaña **Informe**
 3. Elegir nivel:
    - **Informe Simple**: conclusiones para no tecnicos
    - **Informe Tecnico**: detalle de cada detector
    - **Informe Forense**: cadena de custodia + conclusiones
+
 ### Exportar resultados
+
 Menu > Archivo > Exportar (Ctrl+E) -> archivo JSON con todos los datos
+
 ---
+
 ## Estructura del proyecto
+
 ```
 EstoCaster/
 ├── main.py                          # Punto de entrada
@@ -143,33 +181,47 @@ EstoCaster/
 │   └── ui/
 │       └── main_window.py           # Interfaz PyQt6
 ```
+
 ---
+
 ## Formatos soportados
+
 ### Imagenes
 PNG, JPEG, BMP, GIF, TIFF, WebP, ICO, PPM, PGM, PBM, HEIC, HEIF, AVIF, PSD, RAW (CR2, NEF, DNG, ARW), SVG, EPS
+
 ### Audio
 WAV, MP3, OGG, FLAC, AAC, WMA, M4A, OPUS, AIFF, MIDI, AU, AMR, DCT
+
 ### Texto
 TXT, LOG, XML, JSON, YAML, HTML, CSS, JS, Python, C/C++, Java, Rust, Go, SQL, Shell
+
 ### Video (deteccion basica)
 MP4, AVI, MKV, MOV, WMV, FLV, WebM
+
 ---
+
 ## Ejemplo de salida
+
 ```
 Archivo: secreto.png
 Estado: SOSPECHOSO (confianza: 92%)
 Entropia: 7.8231 / 8.0
+
 Detectores que marcaron:
   - LSB Analysis: FLAGGED (95%)
   - zsteg: FLAGGED (88%) -> "b1,rgb,lsb,xy: flag{h1dd3n_1n_l5b}"
   - Chi-Square: FLAGGED (91%)
   - Bit Planes: FLAGGED (87%) -> LSB entropia=0.998
+
 Datos extraidos:
   - zsteg [b1,rgb,lsb,xy]: "flag{h1dd3n_1n_l5b}"
   - LSB Channel 0 Bit 0: "/secret/path/hidden.txt"
 ```
+
 ---
+
 ## Dependencias
+
 | Paquete | Version | Uso |
 |---------|---------|-----|
 | PyQt6 | >=6.6.0 | Interfaz grafica |
@@ -180,12 +232,17 @@ Datos extraidos:
 | pydub | >=0.25.1 | Manipulacion de audio |
 | bitarray | >=2.8.0 | Operaciones a nivel de bit |
 | soundfile | >=0.12.1 | Lectura de archivos de audio |
+
 ---
+
 ## Licencia
-MIT
+
 [GPL-3.0](LICENSE)
+
 Este programa es software libre: puedes redistribuirlo y/o modificarlo bajo los terminos de la Licencia Publica General de GNU version 3, publicada por la Free Software Foundation.
+
 ---
+
 <p align="center">
-  <i>EstoCaster — Encuentra lo que esta oculto si es que hay algo oculto.</i>
+  <i>EstoCaster — Encuentra lo que esta oculto</i>
 </p>
