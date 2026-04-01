@@ -6,7 +6,7 @@
 </p>
 
 <h1 align="center">EstoCaster</h1>
-<p align="center"><b>Analizador Forense de Esteganografia</b></p>
+<p align="center"><b>Analizador Forense de Esteganografía</b></p>
 <p align="center">Deteccion y extraccion de datos ocultos en imagenes, audio y texto</p>
 
 ---
